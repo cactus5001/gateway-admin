@@ -63,7 +63,7 @@ export async function recordAuditEvent(input: AuditEventInput): Promise<void> {
         createdAt: created.createdAt.toISOString(),
       },
     }).catch(() => {});
-    // Cap the audit log at 10,000 rows to keep the SQLite file small.
+    // Cap the audit log at 10,000 rows to prevent unbounded table growth.
     // Oldest events are pruned first.
     const count = await db.auditEvent.count();
     if (count > 10_000) {

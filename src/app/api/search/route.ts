@@ -33,15 +33,14 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  // SQLite `contains` is case-insensitive by default for ASCII.
-  // For non-ASCII (Bengali etc.) it should also work since SQLite uses
-  // unicode-aware LIKE for `contains`.
+  // PostgreSQL: use `mode: 'insensitive'` to get ILIKE behavior (case-insensitive),
+  // matching the original SQLite behavior where LIKE was case-insensitive.
   const [transactions, devices, intents, apiKeys, audit] = await Promise.all([
     db.transaction.findMany({
       where: {
         OR: [
-          { transactionId: { contains: q } },
-          { senderNumber: { contains: q } },
+          { transactionId: { contains: q, mode: "insensitive" } },
+          { senderNumber: { contains: q, mode: "insensitive" } },
         ],
       },
       orderBy: { createdAt: "desc" },
@@ -60,8 +59,8 @@ export async function GET(req: NextRequest) {
     db.device.findMany({
       where: {
         OR: [
-          { deviceName: { contains: q } },
-          { deviceModel: { contains: q } },
+          { deviceName: { contains: q, mode: "insensitive" } },
+          { deviceModel: { contains: q, mode: "insensitive" } },
         ],
       },
       orderBy: { createdAt: "desc" },
@@ -78,8 +77,8 @@ export async function GET(req: NextRequest) {
     db.paymentIntent.findMany({
       where: {
         OR: [
-          { merchantRef: { contains: q } },
-          { id: { contains: q } },
+          { merchantRef: { contains: q, mode: "insensitive" } },
+          { id: { contains: q, mode: "insensitive" } },
         ],
       },
       orderBy: { createdAt: "desc" },
@@ -97,8 +96,8 @@ export async function GET(req: NextRequest) {
     db.merchantApiKey.findMany({
       where: {
         OR: [
-          { label: { contains: q } },
-          { keyPreview: { contains: q } },
+          { label: { contains: q, mode: "insensitive" } },
+          { keyPreview: { contains: q, mode: "insensitive" } },
         ],
       },
       orderBy: { createdAt: "desc" },
@@ -114,8 +113,8 @@ export async function GET(req: NextRequest) {
     db.auditEvent.findMany({
       where: {
         OR: [
-          { message: { contains: q } },
-          { action: { contains: q } },
+          { message: { contains: q, mode: "insensitive" } },
+          { action: { contains: q, mode: "insensitive" } },
         ],
       },
       orderBy: { createdAt: "desc" },

@@ -36,11 +36,11 @@ export async function GET(req: NextRequest) {
   const where: any = {};
   if (category && category !== "ALL") where.category = category;
   if (severity && severity !== "ALL") where.severity = severity;
-  if (action) where.action = { contains: action };
+  if (action) where.action = { contains: action, mode: "insensitive" };
   if (actorId) where.actorId = actorId;
   // Mirror the actorId pattern — exact match on targetType.
   if (targetType && targetType !== "ALL") where.targetType = targetType;
-  if (q) where.message = { contains: q };
+  if (q) where.message = { contains: q, mode: "insensitive" };
   if (from || to) {
     where.createdAt = {};
     if (from) where.createdAt.gte = new Date(from);

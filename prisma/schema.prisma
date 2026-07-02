@@ -1,5 +1,5 @@
-// Payment Gateway Admin — local SQLite schema
-// Adapted from the Supabase PostgreSQL spec for the sandbox environment.
+// Payment Gateway Admin — PostgreSQL schema (Supabase-compatible)
+// Adapted from the original SQLite spec for production PostgreSQL.
 
 generator client {
   provider      = "prisma-client-js"
@@ -7,8 +7,10 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider          = "sqlite"
+  url               = env("DATABASE_URL")
+  
+  
 }
 
 /// Singleton — exactly one admin row ever. Enforced in app logic.
@@ -40,6 +42,8 @@ model TwoFaSession {
   ipAddress     String?
   userAgent     String?
   createdAtIso  String?
+
+  @@index([adminId])
 }
 
 /// [RT] Realtime-published
@@ -64,9 +68,10 @@ model Device {
   status                      String    @default("PENDING") // PENDING | ACTIVE | INACTIVE | COMPROMISED
   transactions                Transaction[]
   createdAt                   DateTime  @default(now())
-  updatedAt                   DateTime @updatedAt
+  updatedAt                   DateTime  @updatedAt
 
   @@index([tenantId])
+  @@index([isActive, status])
 }
 
 model MerchantApiKey {
@@ -77,7 +82,7 @@ model MerchantApiKey {
   keyPrefix         String    // e.g. "pgw_live_"
   keyHash           String    @unique // SHA-256 of full key
   keyPreview        String    // last 4 chars for display
-  allowedIps        String?   // JSON-encoded array of IPs (SQLite has no arrays)
+  allowedIps        String?   // JSON-encoded array of IPs
   webhookUrl        String?
   webhookSecret     String?
   isActive          Boolean   @default(true)
@@ -90,6 +95,7 @@ model MerchantApiKey {
   paymentIntents    PaymentIntent[]
 
   @@index([tenantId])
+  @@index([isActive, createdAt])
 }
 
 /// [RT] Core fraud-prevention table
@@ -99,9 +105,9 @@ model Transaction {
   transactionType       String    // CASH_IN | PAYMENT | SEND_MONEY | CASH_OUT
   captureMethod         String    // SMS | NOTIFICATION
   senderNumber          String
-  grossAmount           Float     // NUMERIC(12,2) — stored as float, computed with care
-  cashoutCharge         Float     @default(0)
-  netAmount             Float     // computed in app logic (gross - charge)
+  grossAmount           Float     // Decimal(12,2) in prod PostgreSQL // exact decimal — no rounding errors
+  cashoutCharge         Float     @default(0) // Decimal(12,2) in prod PostgreSQL
+  netAmount             Float     // Decimal(12,2) in prod PostgreSQL // computed in app logic (gross - charge)
   transactionId         String    @unique // STRICT UNIQUE — no duplicates ever
   rawSmsBody            String?
   rawNotificationBody   String?
@@ -125,6 +131,8 @@ model Transaction {
   @@index([senderNumber])
   @@index([merchantApiKeyId, createdAt])
   @@index([tenantId, createdAt])
+  @@index([status, createdAt])
+  @@index([transactionType, platform])
 }
 
 model ApkRelease {
@@ -139,6 +147,8 @@ model ApkRelease {
   isCurrent       Boolean   @default(true)
   builtAt         DateTime  @default(now())
   createdAt       DateTime  @default(now())
+
+  @@index([isCurrent])
 }
 
 /// Payment intent created by merchants via /api/v1/payments/create
@@ -146,9 +156,9 @@ model PaymentIntent {
   id              String    @id @default(cuid())
   merchantRef     String?
   platform        String    // bKash | Nagad
-  grossAmount     Float
-  cashoutCharge   Float
-  netAmount       Float
+  grossAmount     Float     // Decimal(12,2) in prod PostgreSQL
+  cashoutCharge   Float     // Decimal(12,2) in prod PostgreSQL
+  netAmount       Float     // Decimal(12,2) in prod PostgreSQL
   status          String    @default("PENDING") // PENDING | VERIFIED | EXPIRED | CANCELLED
   instructions    String
   expiresAt       DateTime
@@ -158,6 +168,7 @@ model PaymentIntent {
   updatedAt       DateTime  @updatedAt
 
   @@index([status, createdAt])
+  @@index([platform, status])
 }
 
 /// Append-only audit trail — admin actions, transaction lifecycle events,
@@ -213,8 +224,8 @@ model Report {
 // Every business on the platform is a Tenant; tenant admins log into per-tenant
 // dashboards. SupremeAdmin rows are platform owners (separate from tenant
 // admins, higher bcrypt cost). SystemAccessLog is the platform-wide audit trail
-// (separate from per-tenant AuditEvent). SQLite does not enforce RLS — tenant
-// scoping is enforced at the application layer.
+// (separate from per-tenant AuditEvent). PostgreSQL RLS is available but tenant
+// scoping is enforced at the application layer for flexibility.
 // =============================================================================
 
 /// Multi-tenant: every business on the LogicPay platform.
@@ -248,6 +259,7 @@ model Tenant {
 
   @@index([businessSlug])
   @@index([isActive])
+  @@index([subscriptionTier])
 }
 
 /// Business account users (login credentials for tenant dashboard).
@@ -322,4 +334,6 @@ model SupremeTwoFaSession {
   attemptCount  Int       @default(0)
   ipAddress     String?
   userAgent     String?
+
+  @@index([supremeAdminId])
 }

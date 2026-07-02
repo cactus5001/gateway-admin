@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
   if (type && type !== "ALL") where.type = type;
   if (status && status !== "ALL") where.status = status;
   if (frequency && frequency !== "ALL") where.frequency = frequency;
-  if (q) where.name = { contains: q };
+  if (q) where.name = { contains: q, mode: "insensitive" };
 
   const [rows, total] = await Promise.all([
     db.report.findMany({

@@ -15,9 +15,15 @@ import { db } from "@/lib/db";
  */
 
 const SUPREME_COOKIE = "supreme_session";
-const SESSION_SECRET =
-  process.env.SESSION_SECRET ||
-  "gateway-admin-session-secret-dev-only-change-in-prod";
+const SESSION_SECRET = (() => {
+  if (process.env.NODE_ENV === "production" && !process.env.SESSION_SECRET) {
+    throw new Error(
+      "SESSION_SECRET environment variable is required in production. " +
+      "Set it to a cryptographically random string (32+ characters)."
+    );
+  }
+  return process.env.SESSION_SECRET || "gateway-admin-session-secret-dev-only-change-in-prod";
+})();
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 // ---------------------------------------------------------------------------

@@ -92,7 +92,7 @@ export async function GET(
   const total24h = successCount24h + failureCount24h;
   const successRate = total24h === 0 ? null : successCount24h / total24h;
 
-  // Daily bucketing for the last 14 days. SQLite returns Dates; we floor each
+  // Daily bucketing for the last 14 days. We floor each
   // to a "YYYY-MM-DD" key for stable chart x-axis labels.
   const dailyMap = new Map<string, number>();
   for (let i = 0; i < 14; i++) {

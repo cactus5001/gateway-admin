@@ -47,10 +47,10 @@ export async function GET(req: NextRequest) {
   }
   if (search) {
     where.OR = [
-      { actorLabel: { contains: search } },
-      { action: { contains: search } },
-      { description: { contains: search } },
-      { ipAddress: { contains: search } },
+      { actorLabel: { contains: search, mode: "insensitive" } },
+      { action: { contains: search, mode: "insensitive" } },
+      { description: { contains: search, mode: "insensitive" } },
+      { ipAddress: { contains: search, mode: "insensitive" } },
     ];
   }
 

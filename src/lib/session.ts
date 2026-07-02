@@ -7,8 +7,15 @@ import crypto from "crypto";
  * for this sandbox and keeps the bundle small.
  */
 
-const SESSION_SECRET =
-  process.env.SESSION_SECRET || "gateway-admin-session-secret-dev-only-change-in-prod";
+const SESSION_SECRET = (() => {
+  if (process.env.NODE_ENV === "production" && !process.env.SESSION_SECRET) {
+    throw new Error(
+      "SESSION_SECRET environment variable is required in production. " +
+      "Set it to a cryptographically random string (32+ characters)."
+    );
+  }
+  return process.env.SESSION_SECRET || "gateway-admin-session-secret-dev-only-change-in-prod";
+})();
 
 const AUTH_COOKIE = "gw_auth";
 const PENDING_2FA_COOKIE = "gw_pending_2fa";

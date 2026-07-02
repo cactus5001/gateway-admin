@@ -29,8 +29,8 @@ export async function GET(req: NextRequest) {
   if (platform && platform !== "ALL") where.platform = platform;
   if (status && status !== "ALL") where.status = status;
   if (deviceId && deviceId !== "ALL") where.deviceId = deviceId;
-  if (sender) where.senderNumber = { contains: sender };
-  if (q) where.transactionId = { contains: q };
+  if (sender) where.senderNumber = { contains: sender, mode: "insensitive" };
+  if (q) where.transactionId = { contains: q, mode: "insensitive" };
   if (from || to) {
     where.createdAt = {};
     if (from) where.createdAt.gte = new Date(from);

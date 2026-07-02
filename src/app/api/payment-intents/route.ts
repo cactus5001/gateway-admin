@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
   const where: any = {};
   if (status && status !== "ALL") where.status = status;
   if (platform && platform !== "ALL") where.platform = platform;
-  if (q) where.merchantRef = { contains: q };
+  if (q) where.merchantRef = { contains: q, mode: "insensitive" };
   if (from || to) {
     where.createdAt = {};
     if (from) where.createdAt.gte = new Date(from);

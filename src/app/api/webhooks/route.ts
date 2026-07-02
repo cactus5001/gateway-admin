@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
 
   const where: any = { merchantApiKeyId: { not: null } };
   if (platform && platform !== "ALL") where.platform = platform;
-  if (q) where.transactionId = { contains: q };
+  if (q) where.transactionId = { contains: q, mode: "insensitive" };
 
   // Webhook status is derived from webhookDelivered + webhookAttempts +
   // webhookResponseCode. We can't fully express this in Prisma `where`, so

@@ -37,9 +37,9 @@ export async function GET(req: NextRequest) {
   }
   if (search) {
     where.OR = [
-      { businessName: { contains: search } },
-      { businessSlug: { contains: search } },
-      { contactEmail: { contains: search } },
+      { businessName: { contains: search, mode: "insensitive" } },
+      { businessSlug: { contains: search, mode: "insensitive" } },
+      { contactEmail: { contains: search, mode: "insensitive" } },
     ];
   }
 

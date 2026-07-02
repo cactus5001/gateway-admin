@@ -74,7 +74,7 @@ export async function GET(
     where: {
       targetType: "device",
       targetId: id,
-      action: { contains: "heartbeat" },
+      action: { contains: "heartbeat", mode: "insensitive" },
     },
     orderBy: { createdAt: "desc" },
     take: 50,

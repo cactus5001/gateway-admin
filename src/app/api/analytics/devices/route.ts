@@ -98,7 +98,7 @@ export async function GET(req: NextRequest) {
   // range, grouped per device.
   const heartbeatEvents = await db.auditEvent.findMany({
     where: {
-      action: { contains: "heartbeat" },
+      action: { contains: "heartbeat", mode: "insensitive" },
       targetType: "device",
       createdAt: { gte: rangeStart },
     },
