@@ -1,0 +1,1357 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Obsidian Terminal semantic colors */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-bkash: var(--bkash);
+  --color-nagad: var(--nagad);
+}
+
+/* ============================================================
+   LOGICPAY OBSIDIAN — Ultra-Premium 2026 Aesthetic
+   The app is dark-first. We set :root directly to the dark palette.
+   ============================================================ */
+:root {
+  --radius: 0.5rem;
+
+  /* Background tiers */
+  --background: #080808;          /* deepest black */
+  --foreground: #F0F0F0;          /* main content text */
+  --card: #101010;                /* card surfaces */
+  --card-foreground: #F0F0F0;
+  --popover: #181818;             /* elevated elements */
+  --popover-foreground: #F0F0F0;
+
+  /* Primary = accent white for CTAs / key data */
+  --primary: #FFFFFF;
+  --primary-foreground: #080808;
+
+  --secondary: #141414;
+  --secondary-foreground: #F0F0F0;
+  --muted: #141414;
+  --muted-foreground: #7A7A7A;    /* muted labels */
+  --accent: #141414;
+  --accent-foreground: #F0F0F0;
+
+  --destructive: #EF4444;
+
+  /* Borders */
+  --border: #1E1E1E;              /* subtle hairlines */
+  --input: #141414;
+  --ring: #333333;                /* focused/hovered border */
+
+  /* Semantic */
+  --success: #22C55E;
+  --warning: #EAB308;
+  --error: #EF4444;
+  --info: #3B82F6;
+
+  /* Platform brand */
+  --bkash: #E2136E;               /* bKash pink */
+  --nagad: #F37021;               /* Nagad orange */
+
+  /* LogicPay brand — teal → blue CTA gradient */
+  --brand-teal: #00D4AA;
+  --brand-blue: #0070F3;
+  --cta-gradient: linear-gradient(135deg, #00D4AA, #0070F3);
+
+  /* Charts — bKash pink + Nagad orange + neutrals */
+  --chart-1: #E2136E;             /* bKash */
+  --chart-2: #F37021;             /* Nagad */
+  --chart-3: #22C55E;             /* success */
+  --chart-4: #3B82F6;             /* info */
+  --chart-5: #EAB308;             /* warning */
+
+  /* Sidebar */
+  --sidebar: #080808;
+  --sidebar-foreground: #F0F0F0;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-primary-foreground: #080808;
+  --sidebar-accent: #141414;
+  --sidebar-accent-foreground: #F0F0F0;
+  --sidebar-border: #1E1E1E;
+  --sidebar-ring: #333333;
+}
+
+/* ============================================================
+   LIGHT THEME — applied when <html> has class="light"
+   A clean, high-contrast paper-white surface for outdoor use.
+   ============================================================ */
+html.light {
+  --background: #FAFAF9;            /* warm off-white (paper) */
+  --foreground: #18181B;            /* near-black text */
+  --card: #FFFFFF;                  /* pure white cards */
+  --card-foreground: #18181B;
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
+
+  --primary: #18181B;               /* dark CTA */
+  --primary-foreground: #FAFAF9;
+
+  --secondary: #F4F4F5;             /* light gray */
+  --secondary-foreground: #18181B;
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;      /* medium gray labels */
+  --accent: #F4F4F5;
+  --accent-foreground: #18181B;
+
+  --destructive: #DC2626;
+
+  --border: #E4E4E7;                /* subtle hairline */
+  --input: #F4F4F5;
+  --ring: #A1A1AA;                  /* focus ring */
+
+  /* Semantic — slightly darker for contrast on white */
+  --success: #16A34A;
+  --warning: #CA8A04;
+  --error: #DC2626;
+  --info: #2563EB;
+
+  /* Platform brand stays the same */
+  --bkash: #E2136E;
+  --nagad: #F37021;
+
+  /* LogicPay brand — same teal → blue CTA gradient as dark theme */
+  --brand-teal: #00D4AA;
+  --brand-blue: #0070F3;
+  --cta-gradient: linear-gradient(135deg, #00D4AA, #0070F3);
+
+  --chart-1: #E2136E;
+  --chart-2: #F37021;
+  --chart-3: #16A34A;
+  --chart-4: #2563EB;
+  --chart-5: #CA8A04;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #18181B;
+  --sidebar-primary: #18181B;
+  --sidebar-primary-foreground: #FAFAF9;
+  --sidebar-accent: #F4F4F5;
+  --sidebar-accent-foreground: #18181B;
+  --sidebar-border: #E4E4E7;
+  --sidebar-ring: #A1A1AA;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* ============================================================
+   Custom scrollbar — thin, dark, premium
+   ============================================================ */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a transparent;
+  }
+  html.light .scrollbar-thin {
+    scrollbar-color: #D4D4D8 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #2a2a2a;
+    border-radius: 999px;
+  }
+  html.light .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #D4D4D8;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3a3a;
+  }
+  html.light .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: #A1A1AA;
+  }
+
+  /* Inner glow shadow for cards (subtle top highlight in dark, soft shadow in light) */
+  .shadow-inner-glow {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  html.light .shadow-inner-glow {
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.04),
+      0 1px 3px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  /* Elevated card shadow — for popovers, modals, dropdowns */
+  .shadow-elevated {
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.3),
+      0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  }
+  html.light .shadow-elevated {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.08),
+      0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  }
+
+  .text-mono {
+    font-family: var(--font-geist-mono);
+    font-feature-settings: "ss01";
+  }
+
+  /* Grid background pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  html.light .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+  }
+
+  /* Subtle top accent line for highlighted cards */
+  .accent-bar-top {
+    position: relative;
+  }
+  .accent-bar-top::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0.5;
+  }
+
+  /* Card hover lift — subtle translateY + border highlight */
+  .card-hover-lift {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--ring);
+  }
+  html.light .card-hover-lift:hover {
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Glow border for highlighted/active elements */
+  .glow-border {
+    box-shadow: 0 0 0 1px var(--border), 0 0 16px -4px rgba(255, 255, 255, 0.08);
+  }
+  html.light .glow-border {
+    box-shadow: 0 0 0 1px var(--border), 0 0 16px -6px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Sidebar nav item hover sheen */
+  .nav-item-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-item-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .nav-item-hover:hover::after {
+    transform: translateX(100%);
+  }
+
+  /* Glassy backdrop for floating elements */
+  .glass-panel {
+    backdrop-filter: blur(12px) saturate(140%);
+    background-color: rgba(17, 17, 17, 0.85);
+  }
+  html.light .glass-panel {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Gradient border card — premium feel for primary panels */
+  .gradient-border-card {
+    position: relative;
+    background-clip: padding-box;
+  }
+  .gradient-border-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(255, 255, 255, 0.02) 30%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  html.light .gradient-border-card::before {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.02) 30%,
+      transparent 60%,
+      rgba(0, 0, 0, 0.04) 100%
+    );
+  }
+
+  /* Row hover gradient — for tables (subtle horizontal sweep) */
+  .row-hover-gradient {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.025) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    transition: background-position 0.5s ease;
+  }
+  .row-hover-gradient:hover {
+    background-position: 0% 0;
+  }
+
+  /* Badge glow utilities — for emphasis on critical badges */
+  .badge-glow-success {
+    box-shadow: 0 0 12px -3px rgba(34, 197, 94, 0.35);
+  }
+  .badge-glow-warning {
+    box-shadow: 0 0 12px -3px rgba(234, 179, 8, 0.35);
+  }
+  .badge-glow-error {
+    box-shadow: 0 0 12px -3px rgba(239, 68, 68, 0.35);
+  }
+  .badge-glow-info {
+    box-shadow: 0 0 12px -3px rgba(64, 160, 220, 0.35);
+  }
+
+  /* Live indicator dot — pulsing animation for "live" / "active" elements */
+  .live-dot {
+    position: relative;
+    display: inline-block;
+  }
+  .live-dot::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.35;
+    animation: live-dot-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes live-dot-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.35; }
+    50% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Metric card hover — border glow + slight lift */
+  .metric-card-hover {
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.25s ease;
+  }
+  .metric-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 8px 24px -8px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+  html.light .metric-card-hover:hover {
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow:
+      0 8px 24px -8px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(0, 0, 0, 0.02);
+  }
+
+  /* Sidebar nav active glow */
+  .nav-active-glow {
+    position: relative;
+  }
+  .nav-active-glow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 60%;
+    background: linear-gradient(180deg, transparent, var(--info, #40a0dc), transparent);
+    border-radius: 0 2px 2px 0;
+    opacity: 0.7;
+  }
+
+  /* Skeleton shimmer — improved with multi-stop gradient */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer-keyframes 1.6s linear infinite;
+  }
+  @keyframes skeleton-shimmer-keyframes {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  html.light .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.04) 0%,
+      rgba(0, 0, 0, 0.08) 50%,
+      rgba(0, 0, 0, 0.04) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Section divider with gradient fade */
+  .gradient-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.08) 20%,
+      rgba(255, 255, 255, 0.08) 80%,
+      transparent
+    );
+  }
+  html.light .gradient-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 0, 0, 0.06) 20%,
+      rgba(0, 0, 0, 0.06) 80%,
+      transparent
+    );
+  }
+
+  /* Subtle inner glow for elevated panels */
+  .panel-inner-glow {
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+      inset 0 0 24px -8px rgba(255, 255, 255, 0.02);
+  }
+  html.light .panel-inner-glow {
+    box-shadow:
+      inset 0 1px 0 0 rgba(0, 0, 0, 0.02),
+      inset 0 0 24px -8px rgba(0, 0, 0, 0.01);
+  }
+
+  /* Focus ring — accessible keyboard focus */
+  .focus-ring:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--background, #0a0a0a),
+      0 0 0 4px rgba(64, 160, 220, 0.5);
+  }
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+/* Pulsing status dot */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring-warning {
+  0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(234, 179, 8, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+}
+.animate-pulse-ring-warning {
+  animation: pulse-ring-warning 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring-error {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.animate-pulse-ring-error {
+  animation: pulse-ring-error 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* New-row highlight flash for realtime transactions */
+@keyframes row-flash {
+  0% { background-color: rgba(34, 197, 94, 0.18); }
+  100% { background-color: transparent; }
+}
+.animate-row-flash {
+  animation: row-flash 1.2s ease-out;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #1A1A1A 0%, #222222 50%, #1A1A1A 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Subtle fade-in for page transitions / modal entry */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+  animation: scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Number counter glow on update */
+@keyframes count-glow {
+  0% { color: #FFFFFF; }
+  50% { color: #22C55E; }
+  100% { color: #FFFFFF; }
+}
+.animate-count-glow {
+  animation: count-glow 0.6s ease-out;
+}
+
+/* Soft pulse for highlighted/badge elements */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+/* Slide-in from right — used by toast-like inline banners */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle gradient sweep on hover for premium buttons */
+@keyframes gradient-sweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.hover-gradient-sweep {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  transition: background-position 0.6s ease;
+}
+.hover-gradient-sweep:hover {
+  animation: gradient-sweep 0.9s ease forwards;
+}
+
+/* Status dot ping (for critical / live indicators) */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.animate-ping-soft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* === Phase 6 additional styling polish === */
+
+/* Sheen overlay — animated diagonal shine for hero elements */
+@keyframes sheen-sweep {
+  0% { transform: translateX(-150%) skewX(-12deg); }
+  100% { transform: translateX(250%) skewX(-12deg); }
+}
+.sheen-overlay {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sheen-overlay:hover::before {
+  opacity: 1;
+  animation: sheen-sweep 1.2s ease;
+}
+
+/* Section divider with gradient */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--border) 80%, transparent) 20%,
+    color-mix(in srgb, var(--border) 80%, transparent) 80%,
+    transparent 100%
+  );
+  margin: 1.25rem 0;
+}
+
+/* Premium table row — striped + hover lift */
+.premium-table-row:nth-child(odd) {
+  background: color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+.premium-table-row {
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.premium-table-row:hover {
+  background: color-mix(in srgb, var(--secondary) 40%, transparent);
+  box-shadow: inset 2px 0 0 var(--info);
+}
+
+/* Animated underline for links */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animated-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Pulse glow for active badges */
+@keyframes badge-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  50% { box-shadow: 0 0 0 4px transparent; opacity: 0.9; }
+}
+.badge-pulse-glow {
+  animation: badge-pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scanline effect for terminal-style hero elements */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.scanline-effect {
+  position: relative;
+  overflow: hidden;
+}
+.scanline-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(34, 197, 94, 0.04) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+/* Grid pattern background for empty states */
+.grid-pattern-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Hover lift for clickable cards */
+.card-3d-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+.card-3d-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px -8px color-mix(in srgb, var(--foreground) 15%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--info) 20%, transparent);
+}
+
+/* Soft glow border for highlighted elements */
+.glow-border-soft {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--info) 20%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--info) 25%, transparent);
+}
+
+/* Loading shimmer bar (for progress / skeleton headers) */
+@keyframes shimmer-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 10%, transparent) 50%,
+    transparent 100%
+  );
+  animation: shimmer-bar 1.6s ease-in-out infinite;
+}
+
+/* ---- Phase 7 styling polish utilities ---- */
+
+/* Frosted-glass panel surface (for sticky bars, dropdowns) */
+.frosted-panel {
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background-color: color-mix(in srgb, var(--card) 85%, transparent);
+}
+
+/* Sidebar nav item: refined hover with left accent fade-in */
+.nav-item-hover {
+  position: relative;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
+}
+.nav-item-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  height: 60%;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--info) 70%, transparent);
+  transition: transform 0.2s ease;
+}
+.nav-item-hover:hover::before {
+  transform: translateY(-50%) scaleY(1);
+}
+.nav-item-hover:active {
+  transform: scale(0.985);
+}
+
+/* Status dot pulse — for live indicators */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.status-dot-pulse {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* Skeleton shimmer for loading rows */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-row {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--secondary) 50%, transparent) 25%,
+    color-mix(in srgb, var(--secondary) 90%, transparent) 50%,
+    color-mix(in srgb, var(--secondary) 50%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Focus-ring glow for keyboard nav */
+.focus-ring-glow:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px color-mix(in srgb, var(--info) 60%, transparent);
+}
+
+/* Subtle gradient text for big numbers in MetricCards */
+.metric-value-gradient {
+  background: linear-gradient(
+    180deg,
+    var(--foreground) 0%,
+    color-mix(in srgb, var(--foreground) 82%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Section heading with horizontal accent line */
+.section-heading-accent {
+  position: relative;
+  padding-left: 12px;
+}
+.section-heading-accent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--info) 80%, transparent) 0%,
+    color-mix(in srgb, var(--info) 30%, transparent) 100%
+  );
+}
+
+/* Pill-style chip with hover lift */
+.chip-lift {
+  transition: transform 0.16s ease, box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+.chip-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+
+/* ---- Task 4-c: New utility classes ---- */
+
+/* Row hover accent — 3px left bar slides in on hover */
+.row-hover-accent {
+  position: relative;
+}
+.row-hover-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--info);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.2s ease;
+  pointer-events: none;
+}
+.row-hover-accent:hover::after {
+  width: 3px;
+}
+html.light .row-hover-accent::after {
+  background: var(--info);
+}
+
+/* Gradient top border — uses data-color attribute for the tone color */
+.gradient-top-border {
+  position: relative;
+}
+.gradient-top-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gradient-color, var(--info)) 30%,
+    var(--gradient-color, var(--info)) 70%,
+    transparent 100%
+  );
+  opacity: 0.7;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Subtle pulse — very gentle scale animation (1 → 1.01) */
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+.pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Slide-in-left keyframe — 3px bar slides from 0 to 3px width */
+@keyframes slide-in-left {
+  from { width: 0; opacity: 0; }
+  to { width: 3px; opacity: 1; }
+}
+
+/* Code syntax highlighting classes */
+.syntax-keyword {
+  color: var(--info);
+}
+.syntax-string {
+  color: var(--success);
+}
+.syntax-number {
+  color: var(--warning);
+}
+.syntax-comment {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* ---- Task 5-c: Premium styling utilities ---- */
+
+/* 1. Glassmorphism card */
+.glass-card {
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  background-color: color-mix(in srgb, var(--card) 60%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
+}
+html.light .glass-card {
+  background-color: color-mix(in srgb, var(--card) 75%, transparent);
+  border-color: rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Animated shimmer-border (slow rotating conic gradient) */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes rotate-border {
+  to { --angle: 360deg; }
+}
+.shimmer-border {
+  position: relative;
+}
+.shimmer-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0%,
+    rgba(59, 130, 246, 0.3) 25%,
+    transparent 50%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-border 4s linear infinite;
+  pointer-events: none;
+}
+
+/* 3. Glow on hover — info-tinted ring + soft halo */
+.glow-on-hover {
+  transition: box-shadow 0.3s ease;
+}
+.glow-on-hover:hover {
+  box-shadow:
+    0 0 0 1px var(--info, #3B82F6),
+    0 0 24px -4px rgba(59, 130, 246, 0.4);
+}
+
+/* 4-6. Gradient text utility classes */
+.text-gradient-info {
+  background: linear-gradient(135deg, var(--info, #3B82F6), #60A5FA);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-success {
+  background: linear-gradient(135deg, var(--success, #22C55E), #4ADE80);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-warning {
+  background: linear-gradient(135deg, var(--warning, #EAB308), #FACC15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 7. Card lift — subtle 3D hover */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.5);
+}
+html.light .card-lift:hover {
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.18);
+}
+
+/* 8. Scan line — animated vertical sweep for loading states */
+@keyframes scan {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 200%; }
+}
+.scan-line {
+  position: relative;
+}
+.scan-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(59, 130, 246, 0.1),
+    transparent
+  );
+  background-size: 100% 50%;
+  animation: scan 1.5s linear infinite;
+  pointer-events: none;
+}
+
+/* 9. Data grid — subtle background grid pattern */
+.data-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+html.light .data-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+/* 10. Ticker — horizontal marquee for live data */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+/* 11. Number roll-in animation */
+@keyframes number-roll {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.number-roll {
+  animation: number-roll 0.4s ease-out;
+}
+
+/* 12. Badge shimmer — sweeping highlight on live badges */
+@keyframes shimmer-move {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.badge-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  animation: shimmer-move 2s linear infinite;
+  pointer-events: none;
+}
+
+/* ---- Task 10-a: LogicPay brand utility classes ---- */
+
+/* CTA gradient background — teal → blue, used on primary CTAs + the LogicPayMark */
+.cta-gradient-bg {
+  background: var(--cta-gradient);
+}
+
+/* CTA gradient text — same gradient applied as background-clip text.
+   Uses color-mix on top of the gradient stops for a slightly softer
+   appearance in muted contexts (matches the metric-value-gradient pattern
+   fixed in Task 9 — never wrap hex vars in hsl()). */
+.cta-gradient-text {
+  background: var(--cta-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Soft teal brand glow — used to lift hero/CTA elements off the page */
+.brand-glow {
+  box-shadow: 0 0 40px rgba(0, 212, 170, 0.08);
+}
+
+/* Reduced motion — respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Static fallbacks for premium utilities */
+  .shimmer-border::before,
+  .scan-line::after,
+  .ticker,
+  .badge-shimmer::after {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   2026 Landing Page — animated gradient bg, glitch, curvy underlines
+   ============================================================ */
+
+/* Animated conic gradient that slowly rotates behind the hero */
+@keyframes lp-gradient-rotate {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Breathing radial gradient — pulses opacity */
+@keyframes lp-breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(1.15); }
+}
+
+/* Slow vertical drift for gradient blobs */
+@keyframes lp-drift-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-30px); }
+}
+
+/* Glitch text — two pseudo-elements with clip-path jumps */
+@keyframes lp-glitch-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20%      { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 1px); }
+  40%      { clip-path: inset(50% 0 10% 0); transform: translate(2px, -1px); }
+  60%      { clip-path: inset(10% 0 60% 0); transform: translate(-1px, 0); }
+  80%      { clip-path: inset(70% 0 5% 0); transform: translate(1px, 1px); }
+}
+
+@keyframes lp-glitch-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  25%      { clip-path: inset(60% 0 20% 0); transform: translate(2px, -1px); }
+  50%      { clip-path: inset(15% 0 55% 0); transform: translate(-2px, 1px); }
+  75%      { clip-path: inset(40% 0 35% 0); transform: translate(1px, 0); }
+}
+
+/* Curvy SVG underline — draw animation */
+@keyframes lp-curve-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Subtle noise texture overlay */
+@keyframes lp-noise-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10%      { transform: translate(-5%, -5%); }
+  20%      { transform: translate(-10%, 5%); }
+  30%      { transform: translate(5%, -10%); }
+  40%      { transform: translate(-5%, 15%); }
+  50%      { transform: translate(-10%, 5%); }
+  60%      { transform: translate(15%, 0); }
+  70%      { transform: translate(0, 10%); }
+  80%      { transform: translate(-15%, 0); }
+  90%      { transform: translate(10%, 5%); }
+}
+
+/* Scanning line for the hero badge */
+@keyframes lp-scan {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Utility classes */
+.lp-animated-gradient {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255,255,255,0.03) 0deg,
+    rgba(255,255,255,0.08) 90deg,
+    rgba(255,255,255,0.02) 180deg,
+    rgba(255,255,255,0.06) 270deg,
+    rgba(255,255,255,0.03) 360deg
+  );
+  animation: lp-gradient-rotate 20s linear infinite;
+}
+
+.lp-breathe {
+  animation: lp-breathe 6s ease-in-out infinite;
+}
+
+.lp-drift {
+  animation: lp-drift-y 8s ease-in-out infinite;
+}
+
+/* Glitch text wrapper */
+.lp-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.lp-glitch::before,
+.lp-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.lp-glitch:hover::before,
+.lp-glitch:hover::after {
+  opacity: 0.7;
+}
+
+.lp-glitch:hover::before {
+  animation: lp-glitch-1 0.4s steps(2) infinite;
+  color: rgba(255,255,255,0.3);
+  text-shadow: 2px 0 rgba(255,255,255,0.2);
+}
+
+.lp-glitch:hover::after {
+  animation: lp-glitch-2 0.4s steps(2) infinite;
+  color: rgba(255,255,255,0.2);
+  text-shadow: -2px 0 rgba(255,255,255,0.15);
+}
+
+/* Curvy underline SVG */
+.lp-curve-underline {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: lp-curve-draw 1.5s ease-out 0.5s forwards;
+}
+
+/* Noise overlay */
+.lp-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  animation: lp-noise-shift 1s steps(4) infinite;
+}
+
+/* Scan line for badges */
+.lp-scan-line {
+  animation: lp-scan 3s ease-in-out infinite;
+}
